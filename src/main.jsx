@@ -2,7 +2,7 @@ import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDownRight, ArrowLeft, ArrowUpRight, BrainCircuit, Check, ChevronDown,
-  Code2, ExternalLink, Layers3, Menu, Sparkles, Wrench, X
+  Code2, ExternalLink, Layers3, Linkedin, Mail, Menu, Sparkles, Wrench, X
 } from 'lucide-react'
 import './styles.css'
 
@@ -151,7 +151,7 @@ function App() {
 
   return <>
     <header className={`nav-shell ${scrolled ? 'is-scrolled' : ''}`}>
-      <a className="brand" href="#home" aria-label="Nishi Sharma home"><Code2 size={19} /><span>Nishi Sharma</span></a>
+      <a className="brand" href="#home" aria-label="Nishi Sharma home"><img className="brand-avatar" src="/184118285.jpeg" alt="" /><span>Nishi Sharma</span></a>
       <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
         {['About', 'Skills', 'Projects', 'Contact'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
@@ -170,9 +170,9 @@ function App() {
             <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowDownRight size={17} /></a><a className="text-link" href="#contact">Let's connect <ArrowUpRight size={16} /></a></div>
             <div className="hero-footnote"><span>Based in</span> Phagwara, Punjab, India <span>Available for meaningful work</span></div>
           </div>
-          <div className="hero-art reveal delay-1" aria-label="Three-dimensional illustration of a developer at work">
+          <div className="hero-art reveal delay-1" aria-label="Three-dimensional data pipeline illustration">
             <div className="art-grid" /><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-            <div className="portrait-stage"><div className="portrait-card"><img src="/184118285.jpeg" alt="Illustration of a developer working at a laptop" /></div></div>
+            <div className="code-card hero-code-card"><div className="code-top"><span /><span /><span /><b>pipeline.py</b></div><pre>{`data = preprocess(records)\nmodel.fit(data, target)\nprediction = model.predict(x)`}</pre><div className="code-result"><Check size={13} /> model ready <strong>R² 0.90</strong></div></div>
             <div className="art-note"><Sparkles size={14} /> practical by design</div><div className="art-label">DATA <span>×</span> BUILD</div>
           </div>
         </section>
@@ -190,7 +190,12 @@ function App() {
         <section id="contact" className="section-wrap contact section-pad scroll-reveal"><div className="section-kicker">Contact</div><div className="contact-grid"><div><h2>Let's build something <em>meaningful.</em></h2><p>Interested in a project or collaboration? Start by exploring what I've been building.</p></div><a className="button primary contact-cta" href="#projects">See selected projects <ArrowUpRight size={16} /></a></div></section>
       </main>}
 
-    <footer><div className="section-wrap footer-inner"><a className="brand footer-brand" href="#home"><Code2 size={19} /><span>Nishi Sharma</span></a><p>Software Developer · 2026</p><a href="#home">Back to top <ChevronDown size={15} /></a></div></footer>
+    <footer className="site-footer"><div className="section-wrap footer-inner">
+      <div className="footer-identity"><a className="brand footer-brand" href="#home"><img className="brand-avatar" src="/184118285.jpeg" alt="" /><span>Nishi Sharma</span></a><p>Software Developer building useful things with code.</p></div>
+      <div className="footer-nav"><h2>Explore</h2><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a></div>
+      <div className="footer-contact"><h2>Connect</h2><a href="mailto:nishi200714sharma@gmail.com"><Mail size={16} /> Email</a><a href="https://www.linkedin.com/in/nishi-sharma14" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ExternalLink size={13} /></a></div>
+      <div className="footer-bottom"><p>© 2026 Nishi Sharma</p><a href="#home">Back to top <ChevronDown size={15} /></a></div>
+    </div></footer>
   </>
 }
 
