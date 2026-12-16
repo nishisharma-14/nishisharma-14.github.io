@@ -143,6 +143,8 @@ h1 em, h2 em, h3 em { color: var(--rose); font-family: var(--serif); font-weight
   .scroll-reveal, .project-card { filter: none; opacity: 1; transform: none; transition: none; }
 }
 .brand-avatar { border: 1px solid var(--line); border-radius: 50%; display: block; height: 32px; object-fit: cover; width: 32px; }
+.skill-pill { align-items: center; display: inline-flex; gap: 6px; }
+.skill-pill svg { color: var(--rose); flex: 0 0 auto; }
 .hero-art { perspective: 1100px; }
 .hero-code-card { animation: hero-card-float 7s ease-in-out infinite; transform-style: preserve-3d; }
 @keyframes hero-card-float {

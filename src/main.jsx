@@ -1,8 +1,9 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowDownRight, ArrowLeft, ArrowUpRight, BrainCircuit, Check, ChevronDown,
-  CircleUserRound, Code2, ExternalLink, Layers3, Mail, Menu, Sparkles, Wrench, X
+  ArrowDownRight, ArrowLeft, ArrowUpRight, Binary, BrainCircuit, Braces, Check,
+  ChevronDown, CircleUserRound, Code2, ExternalLink, Layers3, Mail, Menu, Sparkles,
+  Wrench, X
 } from 'lucide-react'
 import './styles.css'
 
@@ -12,6 +13,7 @@ const skillGroups = [
   { title: 'Data and AI', icon: BrainCircuit, items: ['Machine Learning', 'Data Science', 'RAG', 'Pandas', 'NumPy'] },
   { title: 'Tools and systems', icon: Wrench, items: ['Git', 'GitHub', 'Docker', 'FastAPI', 'PostgreSQL', 'Linux'] },
 ]
+const languageIcons = { Python: Code2, JavaScript: Braces, 'C/C++': Binary }
 
 const projects = [
   {
@@ -183,7 +185,7 @@ function App() {
           <div className="stat-row"><Metric value="8.86" label="Current CGPA" /><Metric value="4" label="Featured projects" /><Metric value="3" label="Areas of interest" /></div>
         </section>
 
-        <section id="skills" className="section-wrap section-pad skills scroll-reveal"><div className="section-kicker">Toolkit</div><div className="section-heading"><h2>Tools for turning<br /><em>ideas into systems.</em></h2><p>A focused set of languages, tools, and ways of thinking I use to learn and build.</p></div><div className="skills-grid">{skillGroups.map(({ title, icon: Icon, items }) => <div className="skill-group" key={title}><h3><Icon size={16} />{title}</h3><div>{items.map((skill) => <span className="skill-pill" key={skill}>{skill}</span>)}</div></div>)}</div></section>
+        <section id="skills" className="section-wrap section-pad skills scroll-reveal"><div className="section-kicker">Toolkit</div><div className="section-heading"><h2>Tools for turning<br /><em>ideas into systems.</em></h2><p>A focused set of languages, tools, and ways of thinking I use to learn and build.</p></div><div className="skills-grid">{skillGroups.map(({ title, icon: Icon, items }) => <div className="skill-group" key={title}><h3><Icon size={16} />{title}</h3><div>{items.map((skill) => { const SkillIcon = title === 'Languages' ? languageIcons[skill] : null; return <span className="skill-pill" key={skill}>{SkillIcon && <SkillIcon aria-hidden="true" size={14} />}<span>{skill}</span></span> })}</div></div>)}</div></section>
 
         <section id="projects" className="section-wrap section-pad projects scroll-reveal"><div className="section-kicker">Selected work</div><div className="project-heading"><h2>Projects with a job<br /><em>to do.</em></h2><p>Explore the ideas, implementation, and tools behind each project.</p></div><div className="project-list">{projects.map((project) => <ProjectCard project={project} key={project.slug} />)}</div></section>
 
