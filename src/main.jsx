@@ -2,7 +2,7 @@ import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDownRight, ArrowLeft, ArrowUpRight, BrainCircuit, Check, ChevronDown,
-  Code2, ExternalLink, Layers3, Linkedin, Mail, Menu, Sparkles, Wrench, X
+  CircleUserRound, Code2, ExternalLink, Layers3, Mail, Menu, Sparkles, Wrench, X
 } from 'lucide-react'
 import './styles.css'
 
@@ -193,7 +193,7 @@ function App() {
     <footer className="site-footer"><div className="section-wrap footer-inner">
       <div className="footer-identity"><a className="brand footer-brand" href="#home"><img className="brand-avatar" src="/184118285.jpeg" alt="" /><span>Nishi Sharma</span></a><p>Software Developer building useful things with code.</p></div>
       <div className="footer-nav"><h2>Explore</h2><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a></div>
-      <div className="footer-contact"><h2>Connect</h2><a href="mailto:nishi200714sharma@gmail.com"><Mail size={16} /> Email</a><a href="https://www.linkedin.com/in/nishi-sharma14" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ExternalLink size={13} /></a></div>
+      <div className="footer-contact"><h2>Connect</h2><a href="mailto:nishi200714sharma@gmail.com"><Mail size={16} /> Email</a><a href="https://www.linkedin.com/in/nishi-sharma14" target="_blank" rel="noreferrer"><CircleUserRound size={16} /> LinkedIn <ExternalLink size={13} /></a></div>
       <div className="footer-bottom"><p>© 2026 Nishi Sharma</p><a href="#home">Back to top <ChevronDown size={15} /></a></div>
     </div></footer>
   </>
