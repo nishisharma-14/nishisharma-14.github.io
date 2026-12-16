@@ -1,52 +1,104 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowDownRight, ArrowUpRight, BriefcaseBusiness, Check, ChevronDown,
-  CircleUserRound, Code2, ExternalLink, GraduationCap, Mail, Menu, Phone,
-  Sparkles, X
+  ArrowDownRight, ArrowLeft, ArrowUpRight, BrainCircuit, Check, ChevronDown,
+  Code2, ExternalLink, Layers3, Menu, Sparkles, Wrench, X
 } from 'lucide-react'
 import './styles.css'
 
-const skills = {
-  Languages: ['C/C++', 'Python', 'JavaScript', 'React'],
-  Web: ['React', 'Tailwind CSS'],
-  'Developer tools': ['Git', 'GitHub', 'Visual Studio', 'Vercel'],
-  Concepts: ['Data Structures & Algorithms (DSA)'],
-  'Operating systems': ['Windows', 'Linux'],
-  Software: ['MS Word', 'MS Excel', 'Copilot'],
-  'Soft skills': ['Critical Analysis', 'Task Planning', 'Team Collaboration', 'Excellent Communication Skills'],
-}
+const skillGroups = [
+  { title: 'Languages', icon: Code2, items: ['Python', 'JavaScript', 'C/C++'] },
+  { title: 'Frontend', icon: Layers3, items: ['React', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { title: 'Data and AI', icon: BrainCircuit, items: ['Machine Learning', 'Data Science', 'RAG', 'Pandas', 'NumPy'] },
+  { title: 'Tools and systems', icon: Wrench, items: ['Git', 'GitHub', 'Docker', 'FastAPI', 'PostgreSQL', 'Linux'] },
+]
 
 const projects = [
   {
-    number: '01', category: 'Machine Learning / Data Science', title: 'Crime Prediction and Safety Classification', date: 'August 2025 – September 2025',
-    description: 'An end-to-end machine learning pipeline for multi-year crime trend forecasting and regional safety analysis.',
-    tech: ['Python', 'Pandas', 'NumPy', 'scikit-learn', 'Random Forest Regressor', 'Matplotlib', 'Seaborn'], metrics: [['0.90', 'R² score'], ['50K+', 'records'], ['20+', 'regions']],
+    slug: 'pdf-assistant-rag',
+    category: 'AI and Generative AI',
+    title: 'PDF Assistant RAG',
+    description: 'An AI-powered PDF question-answering system that retrieves relevant document passages and generates contextual answers.',
+    overview: 'PDF Assistant RAG makes lengthy documents easier to explore. Users can ask natural-language questions and receive answers grounded in relevant passages retrieved from their PDFs.',
+    tech: ['Python', 'FastAPI', 'LangChain', 'ChromaDB', 'Sentence Transformers', 'Cross-Encoder', 'Docker', 'GitHub Actions'],
+    features: [
+      'Extracts and chunks PDF text to prepare it for retrieval.',
+      'Creates text embeddings and stores them in ChromaDB for semantic search.',
+      'Retrieves relevant passages and reranks them with a cross-encoder, selecting the five best matches.',
+      'Uses LangChain to generate contextual answers based on retrieved content.',
+      'Runs automated security checks with Bandit, Trivy, Snyk, and OWASP ZAP in GitHub Actions.',
+    ],
+    contribution: 'Worked on the RAG pipeline, document retrieval, embedding generation, reranking, API development, and automated security integration.',
+    visual: 'PDF question answering',
   },
   {
-    number: '02', category: 'Web Development', title: 'Personal Portfolio Website', date: 'June 2025 – July 2025',
-    description: 'A responsive, mobile-first portfolio designed to present technical skills, academic work, projects, repositories, and live demos.',
-    tech: ['HTML', 'CSS', 'JavaScript'], metrics: [['01', 'responsive system'], ['100%', 'mobile-first'], ['↗', 'live demos']],
+    slug: 'automated-data-pipeline',
+    category: 'Data Engineering',
+    title: 'Automated Data Pipeline and ETL System',
+    description: 'An automated ETL system that extracts paginated product data, validates and transforms records, and loads changes into PostgreSQL.',
+    overview: 'This pipeline collects product records from a public REST API, prepares clean and validated data, and stores it in PostgreSQL. Incremental change detection avoids unnecessary database work.',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'Docker Compose', 'pytest', 'REST API'],
+    features: [
+      'Fetches product records from a public REST API using pagination.',
+      'Cleans and validates records before loading them into PostgreSQL.',
+      'Detects changes and handles new, modified, and unchanged records with insert, update, and skip operations.',
+      'Provides REST endpoints for product retrieval, filtering, and manual pipeline execution.',
+      'Includes error handling, Docker Compose setup, and automated pytest coverage.',
+    ],
+    contribution: 'Developed the ETL workflow, incremental change detection, REST APIs, database integration, containerization, and automated tests.',
+    visual: 'Extract · Transform · Load',
   },
   {
-    number: '03', category: 'Python / Game Development', title: '2048 Game', date: 'November 2024 – December 2024',
-    description: 'A complete 2048 game architecture with tile movement, merging logic, scoring, random tile generation, and an interactive Pygame interface.',
-    tech: ['Python', 'NumPy', 'Pygame', 'Object-Oriented Programming'], metrics: [['40%', 'less debugging'], ['8', 'game systems'], ['∞', 'replayability']],
+    slug: 'ai-investment-planner',
+    category: 'Agentic AI',
+    title: 'AI Investment Planner',
+    description: 'A multi-agent investment analysis application that combines company fundamentals, financial data, and current news into structured insights.',
+    overview: 'Built around a three-node LangGraph.js workflow, the planner analyzes company fundamentals, financial performance, news, and market sentiment to present potential opportunities and risks.',
+    tech: ['LangGraph.js', 'JavaScript', 'Groq Llama 3.3 70B', 'FMP API', 'Tavily API'],
+    features: [
+      'Organizes analysis in a three-node agentic workflow.',
+      'Retrieves company fundamentals and financial information through the FMP API.',
+      'Collects relevant company and market news with the Tavily API.',
+      'Uses Groq Llama 3.3 70B to produce structured analysis and identify potential risks.',
+      'Presents Invest, Watch, or Pass recommendations with confidence scores.',
+      'Includes a responsive dashboard, streamed progress updates, and interactive five-year financial visualizations.',
+    ],
+    contribution: 'Designed the agentic workflow, integrated financial and news APIs, implemented LLM-based analysis, and developed the interactive dashboard.',
+    visual: 'Agentic financial analysis',
+  },
+  {
+    slug: 'smart-parking-system',
+    category: 'Frontend Development',
+    title: 'Smart Parking System',
+    description: 'A responsive front-end prototype for visualizing parking availability and interacting with parking-space reservations.',
+    overview: 'The application simulates parking occupancy and lets users reserve or release spaces through an interactive parking layout. It is a front-end prototype; it does not connect to physical sensors or a live backend.',
+    tech: ['HTML5', 'CSS3', 'JavaScript'],
+    features: [
+      'Displays parking spaces in a visual layout with available, occupied, and reserved states.',
+      'Lets users reserve available spaces and release reservations.',
+      'Updates the interface dynamically without reloading the page.',
+      'Uses responsive styling for desktop and mobile screens.',
+      'Provides a starting point for future IoT sensor, API, database, and live telemetry integration.',
+    ],
+    contribution: 'Developed the front-end interface, parking interaction and reservation logic, and responsive occupancy visualization.',
+    visual: 'Interactive parking layout',
+    github: 'https://github.com/nishisharma-14/smart-parking-system',
+    demo: 'https://nishisharma-14.github.io/smart-parking-system/',
   },
 ]
 
-const experience = {
-  role: 'Backend Developer Intern', company: 'FounDev Studio', date: 'April 2025 – November 2025',
-  description: 'Delivered backend services in Node.js and Java across 3 production projects, including a school management system, IoT platform, and stock analytics application.',
-  details: ['Structured PostgreSQL and MongoDB databases', 'Optimized SQL queries', 'Delivered 15+ REST API endpoints', 'Integrated JWT authentication', 'Integrated Razorpay and Stripe', 'Worked with AWS services'],
+const roles = ['Software Developer', 'Frontend Developer', 'Data Scientist', 'Machine Learning Engineer', 'Backend Developer']
+
+function projectFromHash() {
+  const match = window.location.hash.match(/^#project\/(.+)$/)
+  return match ? projects.find((project) => project.slug === match[1]) ?? null : null
 }
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [filter, setFilter] = useState('All')
   const [scrolled, setScrolled] = useState(false)
-  const filters = ['All', 'Machine Learning / Data Science', 'Web Development', 'Python / Game Development']
-  const visibleProjects = filter === 'All' ? projects : projects.filter((project) => project.category === filter)
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [selectedProject, setSelectedProject] = useState(projectFromHash)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -54,55 +106,118 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    const onHashChange = () => setSelectedProject(projectFromHash())
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  useEffect(() => {
+    if (selectedProject) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return
+    }
+
+    const targetId = window.location.hash.slice(1)
+    if (targetId) {
+      requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView())
+    }
+  }, [selectedProject])
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setRoleIndex((current) => (current + 1) % roles.length), 2600)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
+    const elements = document.querySelectorAll('.scroll-reveal, .project-card')
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12 })
+
+    elements.forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [selectedProject])
+
   return <>
     <header className={`nav-shell ${scrolled ? 'is-scrolled' : ''}`}>
-      <a className="logo" href="#home" aria-label="Nishi Sharma home"><span>NS</span><i /></a>
+      <a className="brand" href="#home" aria-label="Nishi Sharma home"><Code2 size={19} /><span>Nishi Sharma</span></a>
       <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
-        {['About', 'Skills', 'Projects', 'Experience', 'Contact'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
-        <a className="nav-social" href="https://www.linkedin.com/in/nishi-sharma14" target="_blank" rel="noreferrer" aria-label="LinkedIn"><CircleUserRound size={16} /></a>
+        {['About', 'Skills', 'Projects', 'Contact'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
       </nav>
     </header>
 
-    <main>
-      <section id="home" className="hero section-wrap">
-        <div className="hero-copy reveal">
-          <p className="eyebrow"><span className="status-dot" /> Software developer · CSE student</p>
-          <h1>Building useful<br /><em>things with code.</em></h1>
-          <p className="hero-intro">I work across backend systems, data-driven applications, and machine learning to turn practical ideas into working software.</p>
-          <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowDownRight size={17} /></a><a className="text-link" href="mailto:nishi200714sharma@gmail.com">Let's connect <ArrowUpRight size={16} /></a></div>
-          <div className="hero-footnote"><span>Based in</span> Phagwara, Punjab, India <span className="slash">/</span> Available for meaningful work</div>
-        </div>
-        <div className="hero-art reveal delay-1" aria-label="Abstract visual representation of a data pipeline">
-          <div className="art-grid" /><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-          <div className="code-card"><div className="code-top"><span /><span /><span /><b>pipeline.py</b></div><pre>{`data = preprocess(records)\nmodel.fit(data, target)\nprediction = model.predict(x)`}</pre><div className="code-result"><Check size={13} /> model ready <strong>R² 0.90</strong></div></div>
-          <div className="art-note"><Sparkles size={14} /> practical by design</div><div className="art-label">DATA <span>×</span> BUILD</div>
-        </div>
-      </section>
+    {selectedProject
+      ? <ProjectDetail project={selectedProject} />
+      : <main>
+        <section id="home" className="hero section-wrap">
+          <div className="hero-copy reveal">
+            <p className="eyebrow"><span className="status-dot" /> Software Developer</p>
+            <h1>Building useful<br /><em>things with code.</em></h1>
+            <p className="role-line">Interested in <span key={roles[roleIndex]}>{roles[roleIndex]}</span></p>
+            <p className="hero-intro">I work across front-end engineering, data science, and machine learning to turn practical ideas into useful software.</p>
+            <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowDownRight size={17} /></a><a className="text-link" href="#contact">Let's connect <ArrowUpRight size={16} /></a></div>
+            <div className="hero-footnote"><span>Based in</span> Phagwara, Punjab, India <span>Available for meaningful work</span></div>
+          </div>
+          <div className="hero-art reveal delay-1" aria-label="Three-dimensional illustration of a developer at work">
+            <div className="art-grid" /><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
+            <div className="portrait-stage"><div className="portrait-card"><img src="/184118285.jpeg" alt="Illustration of a developer working at a laptop" /></div></div>
+            <div className="art-note"><Sparkles size={14} /> practical by design</div><div className="art-label">DATA <span>×</span> BUILD</div>
+          </div>
+        </section>
 
-      <section id="about" className="section-wrap about section-pad">
-        <div className="section-kicker">About</div><div className="about-grid"><div><h2>A computer science student with a practical <em>point of view.</em></h2></div><div className="about-copy"><p>I'm pursuing a Bachelor of Technology in Computer Science and Engineering at Lovely Professional University, with a CGPA of 8.80.</p><p>My work has taken me through backend development, web development, data structures, and machine learning. I enjoy building software that is useful, understandable, and grounded in a real problem.</p><a className="text-link" href="#experience">See my experience <ArrowUpRight size={16} /></a></div></div>
-        <div className="stat-row"><Metric value="8.80" label="Current CGPA" /><Metric value="15+" label="REST API endpoints" /><Metric value="3" label="Production projects" /><Metric value="50K+" label="Records processed" /></div>
-      </section>
+        <section id="about" className="section-wrap about section-pad scroll-reveal">
+          <div className="section-kicker">About</div>
+          <div className="about-grid"><div><h2>A software developer with a practical <em>point of view.</em></h2></div><div className="about-copy"><p>I'm pursuing a Bachelor of Technology in Computer Science and Engineering at Lovely Professional University, with a CGPA of 8.86.</p><p>After contributing at FounDev Studio, I'm focused on front-end engineering, data science, and machine learning. I enjoy building software that is useful, understandable, and grounded in a real problem.</p><a className="text-link" href="#projects">Explore my projects <ArrowUpRight size={16} /></a></div></div>
+          <div className="stat-row"><Metric value="8.86" label="Current CGPA" /><Metric value="4" label="Featured projects" /><Metric value="3" label="Areas of interest" /></div>
+        </section>
 
-      <section id="skills" className="section-wrap section-pad skills"><div className="section-kicker">Toolkit</div><div className="section-heading"><h2>Tools for turning<br /><em>ideas into systems.</em></h2><p>A focused set of languages, tools, and ways of thinking I use to learn and build.</p></div><div className="skills-grid">{Object.entries(skills).map(([group, items]) => <div className="skill-group" key={group}><h3>{group}</h3><div>{items.map((skill) => <span className="skill-pill" key={skill}>{skill}</span>)}</div></div>)}</div></section>
+        <section id="skills" className="section-wrap section-pad skills scroll-reveal"><div className="section-kicker">Toolkit</div><div className="section-heading"><h2>Tools for turning<br /><em>ideas into systems.</em></h2><p>A focused set of languages, tools, and ways of thinking I use to learn and build.</p></div><div className="skills-grid">{skillGroups.map(({ title, icon: Icon, items }) => <div className="skill-group" key={title}><h3><Icon size={16} />{title}</h3><div>{items.map((skill) => <span className="skill-pill" key={skill}>{skill}</span>)}</div></div>)}</div></section>
 
-      <section id="projects" className="section-wrap section-pad projects"><div className="section-kicker">Selected work</div><div className="project-heading"><h2>Projects with a job<br /><em>to do.</em></h2><div className="filter-row">{filters.map((item) => <button className={filter === item ? 'active' : ''} key={item} onClick={() => setFilter(item)}>{item === 'Machine Learning / Data Science' ? 'ML / Data' : item === 'Python / Game Development' ? 'Python / Game' : item}</button>)}</div></div><div className="project-list">{visibleProjects.map((project) => <ProjectCard project={project} key={project.number} />)}</div></section>
+        <section id="projects" className="section-wrap section-pad projects scroll-reveal"><div className="section-kicker">Selected work</div><div className="project-heading"><h2>Projects with a job<br /><em>to do.</em></h2><p>Explore the ideas, implementation, and tools behind each project.</p></div><div className="project-list">{projects.map((project) => <ProjectCard project={project} key={project.slug} />)}</div></section>
 
-      <section id="experience" className="section-wrap section-pad journey"><div className="section-kicker">Journey</div><div className="journey-grid"><div><h2>Learning by<br /><em>building.</em></h2><p className="journey-aside">The strongest lessons have come from shipping projects, working with real systems, and staying curious.</p></div><div className="timeline"><article className="timeline-item current"><div className="timeline-marker" /><p className="timeline-date">{experience.date} · {experience.company}</p><h3>{experience.role}</h3><p>{experience.description}</p><div className="tag-row">{['Node.js', 'Java', 'PostgreSQL', 'MongoDB', 'JWT', 'Razorpay', 'Stripe', 'AWS'].map((tag) => <span key={tag}>{tag}</span>)}</div><ul>{experience.details.map((detail) => <li key={detail}>{detail}</li>)}</ul></article><TimelineItem date="September 2024 – Present" title="B.Tech — Computer Science and Engineering" place="Lovely Professional University · Phagwara, Punjab" detail="CGPA: 8.80" /><TimelineItem date="March 2023 – May 2024" title="Intermediate" place="The S.D. Public School · Muzaffarnagar, Uttar Pradesh" detail="76.8%" /><TimelineItem date="March 2021 – May 2022" title="Matriculation" place="The S.D. Public School · Muzaffarnagar, Uttar Pradesh" detail="89%" /></div></div></section>
+        <section id="contact" className="section-wrap contact section-pad scroll-reveal"><div className="section-kicker">Contact</div><div className="contact-grid"><div><h2>Let's build something <em>meaningful.</em></h2><p>Interested in a project or collaboration? Start by exploring what I've been building.</p></div><a className="button primary contact-cta" href="#projects">See selected projects <ArrowUpRight size={16} /></a></div></section>
+      </main>}
 
-      <section className="section-wrap section-pad highlights"><div className="section-kicker">Highlights</div><div className="highlight-grid"><article className="highlight-card rose"><p className="card-label">Women in technology · Flipkart</p><h3>Girls Wanna<br /><em>Code 7.0</em></h3><strong>TOP 50</strong><p>Selected for the competitive initiative, cleared the online assessment, and advanced to DSA-based mentorship and final interview rounds.</p></article><article className="highlight-card dark"><p className="card-label">Hackathon · Flipkart</p><h3>Gridlock<br /><em>2.0</em></h3><strong>SECOND ROUND</strong><p>Proposed an AI-driven solution for traffic congestion and illegal parking management in collaboration with Bengaluru Traffic Police and HackerEarth.</p></article><div className="certifications"><p className="card-label">Certifications</p>{[['AWS Solution Architect Essentials', 'AWS Academy', 'June 2025'], ['GenAI Fundamentals', 'Google', 'March 2025'], ['OCI AI Foundations', 'Oracle', 'June 2026']].map(([name, org, date]) => <div className="cert" key={name}><GraduationCap size={17} /><div><h4>{name}</h4><p>{org} · {date}</p></div></div>)}</div></div></section>
-
-      <section className="github-band"><div className="section-wrap github-inner"><Code2 size={35} strokeWidth={1.5} /><div><p className="eyebrow">Developer identity</p><h2>Code, curiosity, and<br /><em>the next useful thing.</em></h2></div><a className="button light" href="#contact">GitHub profile <ExternalLink size={16} /></a><p className="github-note">GitHub URL to be added</p></div></section>
-
-      <section id="contact" className="section-wrap contact section-pad"><div className="section-kicker">Contact</div><div className="contact-grid"><div><h2>Let's build something <em>meaningful.</em></h2><p>For opportunities, collaborations, or a thoughtful conversation about software, reach out.</p></div><div className="contact-list"><a href="mailto:nishi200714sharma@gmail.com"><Mail size={18} /> nishi200714sharma@gmail.com <ArrowUpRight size={16} /></a><a href="https://www.linkedin.com/in/nishi-sharma14" target="_blank" rel="noreferrer"><CircleUserRound size={18} /> linkedin.com/in/nishi-sharma14 <ArrowUpRight size={16} /></a></div></div></section>
-    </main>
-    <footer><div className="section-wrap footer-inner"><a className="logo" href="#home"><span>NS</span><i /></a><p>Designed and built by Nishi Sharma · 2026</p><a href="#home">Back to top <ChevronDown size={15} /></a></div></footer>
+    <footer><div className="section-wrap footer-inner"><a className="brand footer-brand" href="#home"><Code2 size={19} /><span>Nishi Sharma</span></a><p>Software Developer · 2026</p><a href="#home">Back to top <ChevronDown size={15} /></a></div></footer>
   </>
 }
 
 function Metric({ value, label }) { return <div className="metric"><strong>{value}</strong><span>{label}</span></div> }
-function TimelineItem({ date, title, place, detail }) { return <article className="timeline-item"><div className="timeline-marker" /><p className="timeline-date">{date}</p><h3>{title}</h3><p>{place}</p><strong className="timeline-detail">{detail}</strong></article> }
-function ProjectCard({ project }) { return <article className={`project-card project-${project.number}`}><div className="project-visual">{project.number === '01' ? <><div className="pipeline">{['Dataset', 'Preprocess', 'ML model', 'Prediction', 'Visualize'].map((step, index) => <div key={step}><span>0{index + 1}</span><b>{step}</b>{index < 4 && <ArrowUpRight size={15} />}</div>)}</div><div className="visual-caption">crime trend analysis <span>R² 0.90</span></div></> : project.number === '02' ? <div className="browser"><div className="browser-bar"><i /><i /><i /><span>nishi-sharma.dev</span></div><div className="browser-body"><small>HELLO, I'M NISHI</small><b>thoughtful<br /><em>software.</em></b><div /></div></div> : <div className="game-board">{[2, 4, 8, 16, 32, 64, 128, 256, 512].map((num) => <span className={`tile t${num}`} key={num}>{num}</span>)}</div>}</div><div className="project-body"><div className="project-meta"><span>{project.number} / {project.category}</span><span>{project.date}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-metrics">{project.metrics.map(([value, label]) => <Metric key={label} value={value} label={label} />)}</div><div className="tag-row project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div></div></article> }
+
+function ProjectCard({ project }) {
+  return <a className="project-card" href={`#project/${project.slug}`} aria-label={`Read more about ${project.title}`}>
+    <div className="project-visual"><div className="project-art"><Sparkles size={25} /><span>{project.visual}</span><small>{project.category}</small></div><span className="project-open"><ArrowUpRight size={18} /></span></div>
+    <div className="project-body"><div className="project-meta"><span>{project.category}</span><span>View project <ArrowUpRight size={14} /></span></div><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row project-tags">{project.tech.slice(0, 5).map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+  </a>
+}
+
+function ProjectDetail({ project }) {
+  return <main className="project-detail section-wrap">
+    <a className="text-link detail-back" href="#projects"><ArrowLeft size={16} /> Back to projects</a>
+    <p className="eyebrow"><span className="status-dot" /> {project.category}</p>
+    <h1>{project.title}</h1>
+    <p className="detail-intro">{project.description}</p>
+    <div className="detail-layout">
+      <div className="detail-main">
+        <section><h2>Overview</h2><p>{project.overview}</p></section>
+        <section><h2>Key features</h2><ul className="feature-list">{project.features.map((feature) => <li key={feature}><Check size={16} />{feature}</li>)}</ul></section>
+        <section><h2>My contribution</h2><p>{project.contribution}</p></section>
+      </div>
+      <aside className="detail-aside"><h2>Built with</h2><div className="tag-row project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>{project.slug === 'smart-parking-system' && <p className="prototype-note">Parking occupancy is simulated in the browser; this prototype does not connect to live sensors or a backend.</p>}<div className="detail-links">{project.github && <a className="button primary" href={project.github} target="_blank" rel="noreferrer">Source code <ExternalLink size={15} /></a>}{project.demo && <a className="text-link" href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>}</div></aside>
+    </div>
+  </main>
+}
 
 createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)
